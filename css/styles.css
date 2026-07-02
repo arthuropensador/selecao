@@ -1,0 +1,489 @@
+/* ==========================================================================
+   1. RESET E VARIÁVEIS GERAIS DE DESIGN
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --verde-principal: #008542;
+    --verde-hover: #005c2d;
+    --amarelo-cbf: #ffdc00;
+    --azul-escuro: #021736;
+    --azul-royal: #003fa3;
+    --bg-suave: #f6f8fc;
+    --card-shadow: 0 10px 30px rgba(2, 23, 54, 0.06);
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+body {
+    background-color: var(--bg-suave);
+    color: #334155;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO PREMIUM (FLEXBOX OBRIGATÓRIO)
+   ========================================================================== */
+.main-header {
+    background-color: var(--azul-escuro);
+    border-bottom: 4px solid var(--amarelo-cbf);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.header-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0.75rem 2rem;
+    display: flex; /* Flexbox ativado */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.cbf-logo {
+    height: 52px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.logo-text h1 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.badge-hexa {
+    color: var(--amarelo-cbf);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 0.3rem 0;
+    transition: var(--transition-smooth);
+}
+
+.nav-menu ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--amarelo-cbf);
+    transition: var(--transition-smooth);
+}
+
+.nav-menu ul li a:hover {
+    color: var(--amarelo-cbf);
+}
+
+.nav-menu ul li a:hover::after {
+    width: 100%;
+}
+
+/* ==========================================================================
+   3. ESTRUTURA GERAL DAS SEÇÕES (PORTAL LAYOUT)
+   ========================================================================== */
+.portal-container {
+    max-width: 1140px;
+    margin: 3.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.portal-section {
+    padding: 4rem 3rem;
+    border-radius: 24px;
+    margin-bottom: 3.5rem;
+    box-shadow: var(--card-shadow);
+}
+
+.section-white {
+    background-color: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.section-gradient-blue {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, #010f24 100%);
+    position: relative;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.section-header h2 {
+    font-size: 2.1rem;
+    color: var(--azul-escuro);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.section-header h2.text-white {
+    color: #ffffff;
+}
+
+.section-subtitle {
+    color: #64748b;
+    font-size: 1rem;
+    margin-top: 0.4rem;
+}
+
+.section-subtitle.text-yellow {
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   4. SEÇÃO 1: CARDS DE JOGADORES (INTERACTIVE CSS GRID OBRIGATÓRIO)
+   ========================================================================== */
+.cards-grid {
+    display: grid; /* Grid ativado */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2.5rem;
+}
+
+.player-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #f1f5f9;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    transition: var(--transition-smooth);
+}
+
+.player-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 35px rgba(2, 23, 54, 0.1);
+    border-color: rgba(0, 133, 66, 0.15);
+}
+
+.player-image-box {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+}
+
+.player-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.player-card:hover img {
+    transform: scale(1.06);
+}
+
+.player-number {
+    position: absolute;
+    bottom: 0.75rem;
+    right: 0.75rem;
+    background-color: rgba(2, 23, 54, 0.85);
+    color: var(--amarelo-cbf);
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    backdrop-filter: blur(4px);
+}
+
+.player-details {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.player-details h3 {
+    color: var(--azul-escuro);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.badge-position {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    display: inline-block;
+    width: fit-content;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.pos-atacante { background-color: #fef3c7; color: #b45309; }
+.pos-meio { background-color: #e0f2fe; color: #0369a1; }
+.pos-zagueiro { background-color: #d1fae5; color: #047857; }
+
+.club-info {
+    font-size: 0.9rem;
+    color: #475569;
+    margin-bottom: 0.75rem;
+}
+
+.player-bio {
+    font-size: 0.85rem;
+    color: #64748b;
+    border-top: 1px dashed #e2e8f0;
+    padding-top: 0.75rem;
+    margin-top: auto;
+}
+
+/* ==========================================================================
+   5. SEÇÃO 2: AGENDA DE JOGOS (MATCH-CENTER)
+   ========================================================================== */
+.agenda-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.match-card-wrapper {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: var(--transition-smooth);
+    backdrop-filter: blur(10px);
+}
+
+.match-card-wrapper:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.01);
+}
+
+.match-stage {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--amarelo-cbf);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.match-card-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0 1.25rem 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.match-team-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1; /* CORRIGIDO AQUI (Substituiu o flex-calc com erro) */
+}
+
+.flag-icon {
+    font-size: 2rem;
+}
+
+.team-name {
+    font-size: 1.3rem;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.match-versus {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--amarelo-cbf);
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+}
+
+.match-card-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-top: 1rem;
+}
+
+/* ==========================================================================
+   6. SEÇÃO 3: FORMULÁRIO DE APOIO
+   ========================================================================== */
+.interactive-form-box {
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--azul-escuro);
+}
+
+.form-group input, .form-group textarea {
+    padding: 0.9rem 1.2rem;
+    border: 2px solid #e2e8f0;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #334155;
+    outline: none;
+    width: 100%;
+    transition: var(--transition-smooth);
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--verde-principal);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 133, 66, 0.12);
+}
+
+/* Botão com Brilho e Efeito Hover OBRIGATÓRIO */
+.btn-submit-glow {
+    background-color: var(--verde-principal);
+    color: #ffffff;
+    border: none;
+    width: 100%;
+    padding: 1.1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 133, 66, 0.25);
+    transition: var(--transition-smooth);
+    letter-spacing: 0.3px;
+}
+
+.btn-submit-glow:hover {
+    background-color: var(--azul-escuro); /* Muda de cor ao passar o mouse */
+    box-shadow: 0 6px 20px rgba(2, 23, 54, 0.3);
+}
+
+.btn-submit-glow:active {
+    transform: scale(0.98);
+}
+
+.hidden {
+    display: none;
+}
+
+.feedback-toast {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background-color: #ecfdf5;
+    color: #065f46;
+    border-left: 5px solid #10b981;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   7. RODAPÉ ESTILIZADO (FLEXBOX OBRIGATÓRIO)
+   ========================================================================== */
+.main-footer {
+    background-color: var(--azul-escuro);
+    color: #94a3b8;
+    padding: 2.5rem 0;
+    border-top: 4px solid var(--verde-principal);
+}
+
+.footer-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex; /* Flexbox ativado */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-left p {
+    font-size: 0.9rem;
+}
+
+.footer-subtext {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+.footer-right {
+    display: flex;
+    gap: 2rem;
+}
+
+.social-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.social-link:hover {
+    color: var(--amarelo-cbf);
+}
+
+/* ==========================================================================
+   8. RESPONSIVIDADE ADAPTATIVA
+   ========================================================================== */
+@media (max-width: 768px) {
+    .header-container, .footer-container {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+    .portal-section {
+        padding: 2.5rem 1.5rem;
+    }
+    .match-card-body {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .match-card-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}
